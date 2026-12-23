@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102b24" />
+    <meta name="description" content="Guida allo Spigolo Bianco di Malcesine, consultabile anche offline." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Spigolo Bianco" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Spigolo Bianco di Malcesine</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="title-block">
+          <span class="eyebrow">Guida escursionistica</span>
+          <h1>Spigolo Bianco</h1>
+        </div>
+        <div class="header-actions">
+          <button class="install-button" id="installButton" type="button" hidden>
+            Installa
+          </button>
+          <button class="icon-button" id="moreButton" type="button" aria-label="Apri informazioni e opzioni" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside class="menu-card" id="menuCard" hidden>
+        <div class="connection-row">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <div>
+            <strong id="connectionLabel">Online</strong>
+            <span id="offlineLabel">Preparazione dell’uso offline…</span>
+          </div>
+        </div>
+        <a href="#" data-pdf-link target="_blank" rel="noopener">Apri il PDF originale</a>
+        <a href="#" data-pdf-link download>Scarica il PDF</a>
+        <button id="showInstallHelp" type="button">Come installare sul telefono</button>
+      </aside>
+
+      <main class="viewer" id="viewer">
+        <div class="loading-panel" id="loadingPanel" role="status" aria-live="polite">
+          <div class="loader" aria-hidden="true"></div>
+          <strong id="loadingTitle">Apertura della guida</strong>
+          <span id="loadingDetail">Caricamento del PDF…</span>
+        </div>
+
+        <div class="page-stage" id="pageStage" hidden>
+          <canvas id="pdfCanvas" role="img" aria-label="Pagina del documento PDF"></canvas>
+        </div>
+
+        <div class="error-panel" id="errorPanel" hidden>
+          <strong>Non riesco ad aprire la guida</strong>
+          <p>Controlla la connessione al primo accesso oppure apri il PDF originale.</p>
+          <a href="#" data-pdf-link>Apri il PDF</a>
+        </div>
+      </main>
+
+      <nav class="toolbar" aria-label="Comandi del documento">
+        <button class="tool-button" id="prevPage" type="button" aria-label="Pagina precedente">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="page-counter">
+          <label for="pageNumber">Pagina</label>
+          <input id="pageNumber" type="number" inputmode="numeric" min="1" value="1" aria-label="Numero pagina" />
+          <span>di <b id="pageCount">—</b></span>
+        </div>
+        <button class="tool-button" id="nextPage" type="button" aria-label="Pagina successiva">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button class="tool-button" id="zoomOut" type="button" aria-label="Riduci">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="zoom-label" id="zoomLabel" aria-live="polite">Adatta</span>
+        <button class="tool-button" id="zoomIn" type="button" aria-label="Ingrandisci">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </nav>
+    </div>
+
+    <dialog id="installDialog" aria-labelledby="installTitle">
+      <div class="dialog-header">
+        <div>
+          <span class="eyebrow">Accesso rapido</span>
+          <h2 id="installTitle">Installa sul telefono</h2>
+        </div>
+        <button class="icon-button" id="closeDialog" type="button" aria-label="Chiudi">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="installInstructions"></div>
+      <p class="dialog-note">Apri la guida almeno una volta online: quando compare “Pronta offline” potrai usarla anche senza rete.</p>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
